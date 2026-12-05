@@ -1,0 +1,36 @@
+Section,Item,Input,Value
+SHA-256 / sha256sum,Python SHA-256,Certificate C-001,0ced1f64150a9f0d2841f85f0a783ae513f1a35e84d70485540cff18e3df5a36
+SHA-256 / sha256sum,sha256sum hash_sample.txt,Certificate C-001,0ced1f64150a9f0d2841f85f0a783ae513f1a35e84d70485540cff18e3df5a36
+SHA-256 / sha256sum,Match (Python == sha256sum),Certificate C-001,YES
+Avalanche effect,SHA-256 after adding '!',Certificate C-001!,c8a5c416f89fcd32344f242969f54936bf517ad35c6c9c0f2cc2565166188349
+Avalanche effect,Different bits (out of 256),Certificate C-001,135
+SHA-256 / sha256sum,Python SHA-256,Certificate C-002,eee52519286163d15c5f99d5a8781118e219bf83bc17b0f46ee921b11e471457
+SHA-256 / sha256sum,sha256sum hash_sample.txt,Certificate C-002,eee52519286163d15c5f99d5a8781118e219bf83bc17b0f46ee921b11e471457
+SHA-256 / sha256sum,Match (Python == sha256sum),Certificate C-002,YES
+Avalanche effect,SHA-256 after adding '!',Certificate C-002!,89b27f56c55483e683490406343309fc1ef3c047ded993e11490caa6e9aafdf7
+Avalanche effect,Different bits (out of 256),Certificate C-002,146
+SHA-256 / sha256sum,Python SHA-256,Certificate: C-001,c7d5838d291815b47e2fae7de3567bae78f4285b289d249144b054241b0c2670
+SHA-256 / sha256sum,sha256sum hash_sample.txt,Certificate: C-001,c7d5838d291815b47e2fae7de3567bae78f4285b289d249144b054241b0c2670
+SHA-256 / sha256sum,Match (Python == sha256sum),Certificate: C-001,YES
+Avalanche effect,SHA-256 after adding '!',Certificate: C-001!,b81efaa547d5e88567e94b0c81adf4dc444ffcda4d639eb540cc3027b00530f6
+Avalanche effect,Different bits (out of 256),Certificate: C-001,132
+Merkle tree (original),Leaf H0,issue C-001,500b953a9cc617b35a1a3d1b57b915d332b6914a38e032a06d2e50a647158283
+Merkle tree (original),Leaf H1,issue C-002,0a4c664f96dd266181d7276251b5a3c0cbc4513fe44a557f41cdde85ed0c8e3f
+Merkle tree (original),Leaf H2,revoke C-001,b635397a06ec52e0745fb762a15ba5cc15eb82de5499dd24dd849fe196cb1343
+Merkle tree (original),Leaf H3,issue C-003,a4d0c5bd808ed674e3d1f08e43198dde6e9154fb80cf3d6b334fca7f06daa14f
+Merkle tree (original),H01 = H(H0||H1),H0+H1,6d6b31fb8d042b0b78c03b4c315810119bf4a26e63f2f2efbf15713fc8075bd9
+Merkle tree (original),H23 = H(H2||H3),H2+H3,f36f01490277c0772ab097a67a68a6f59171af41b5d12f4b4be2e036c8f737e2
+Merkle tree (original),ROOT = H(H01||H23),H01+H23,de30aa76ab200d1c7ecfe8f7daae63dae940cf4ad6562691054349d8e23d3b2f
+Merkle tree (after edit),Leaf H0,issue C-001,500b953a9cc617b35a1a3d1b57b915d332b6914a38e032a06d2e50a647158283
+Merkle tree (after edit),Leaf H1,issue C-999,ef3c1f3a4ad71d8a417bdfc73ab0aa9d3d7432c91c5d6e6a9ee0de062aaf0010
+Merkle tree (after edit),Leaf H2,revoke C-001,b635397a06ec52e0745fb762a15ba5cc15eb82de5499dd24dd849fe196cb1343
+Merkle tree (after edit),Leaf H3,issue C-003,a4d0c5bd808ed674e3d1f08e43198dde6e9154fb80cf3d6b334fca7f06daa14f
+Merkle tree (after edit),H01,H0+H1,014b305dcb6c866d41ff64e075c40d47732fe9c568cf1864bbdb382f1bf2df53
+Merkle tree (after edit),H23,H2+H3,f36f01490277c0772ab097a67a68a6f59171af41b5d12f4b4be2e036c8f737e2
+Merkle tree (after edit),ROOT,H01+H23,6b4ac8a7a5d6fe69decdff429582dd9fd242f014ba4ea2f6551ad2ff1515fe3d
+Result,Root changed after edit?,issue C-002 -> issue C-999,YES
+Result,Leaves count,,4
+Result,Status,,PASS: input changes change hashes and Merkle commitments.
+Viva Q1,Why is a digest not encryption?,,No secret decryption key exists; hashes are one-way and not designed to recover the input.
+Viva Q2,Does a block hash authenticate an issuer?,,No; a hash only commits to bytes. Authentication needs a trusted issuer key and a signature.
+Viva Q3,What does an extra newline do?,,It adds a byte to the file and usually changes the SHA-256 digest completely.
